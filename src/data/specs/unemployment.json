@@ -1,0 +1,997 @@
+{
+  "_comment": "Initial domain configuration: Set the start and end dates to control the visible range on load. Dates are converted to Unix timestamps. Format: YYYY-MM-DD",
+  "_initialDomain": {
+    "start": "2008-01-01",
+    "end": "2008-12-31"
+  },
+  "title": "U.S. Unemployment Across Industries (2000\u20132010)",
+  "subtitle": "Monthly number of unemployed persons by industry sector \u2014 Source: U.S. Bureau of Labor Statistics (BLS)",
+  "arrangement": "horizontal",
+  "views": [
+    {
+      "layout": "circular",
+      "title": "Cyclical Unemployment Patterns",
+      "subtitle": "Each ring shows the monthly unemployment count for one industry \u2014 drag the brush to zoom into a period",
+      "centerRadius": 0.35,
+      "alignment": "overlay",
+      "width": 450,
+      "height": 450,
+      "tracks": [
+        {
+          "data": {
+            "type": "csv-time",
+            "url": "https://raw.githubusercontent.com/denisseram/time-i-gram/14a22f2e66006df8a8498e2c0d6f992c5b49a810/unemployment-across-industries.csv",
+            "separator": ",",
+            "dateFields": [
+              "date"
+            ],
+            "sampleLength": 2000,
+            "genomicFields": [
+              "date"
+            ]
+          },
+          "dataTransform": [
+            {
+              "type": "filter",
+              "field": "series",
+              "oneOf": [
+                "Government"
+              ]
+            }
+          ],
+          "x": {
+            "field": "date",
+            "type": "temporal",
+            "axis": "top",
+            "domain": {
+              "interval": [
+                946713600,
+                1293782400
+              ]
+            }
+          },
+          "y": {
+            "field": "count",
+            "type": "quantitative",
+            "axis": "right"
+          },
+          "color": {
+            "field": "series",
+            "type": "nominal",
+            "domain": [
+              "Government",
+              "Manufacturing",
+              "Construction",
+              "Information",
+              "Finance"
+            ],
+            "legend": true
+          },
+          "mark": "line",
+          "width": 450,
+          "height": 450,
+          "style": {
+            "outline": "none"
+          }
+        },
+        {
+          "data": {
+            "type": "csv-time",
+            "url": "https://raw.githubusercontent.com/denisseram/time-i-gram/14a22f2e66006df8a8498e2c0d6f992c5b49a810/unemployment-across-industries.csv",
+            "separator": ",",
+            "dateFields": [
+              "date"
+            ],
+            "sampleLength": 2000,
+            "genomicFields": [
+              "date"
+            ]
+          },
+          "dataTransform": [
+            {
+              "type": "filter",
+              "field": "series",
+              "oneOf": [
+                "Manufacturing"
+              ]
+            }
+          ],
+          "x": {
+            "field": "date",
+            "type": "temporal",
+            "axis": "top",
+            "domain": {
+              "interval": [
+                946713600,
+                1293782400
+              ]
+            }
+          },
+          "y": {
+            "field": "count",
+            "type": "quantitative",
+            "axis": "right"
+          },
+          "color": {
+            "field": "series",
+            "type": "nominal",
+            "domain": [
+              "Government",
+              "Manufacturing",
+              "Construction",
+              "Information",
+              "Finance"
+            ],
+            "legend": true
+          },
+          "mark": "line",
+          "width": 450,
+          "height": 450,
+          "style": {
+            "outline": "none"
+          }
+        },
+        {
+          "data": {
+            "type": "csv-time",
+            "url": "https://raw.githubusercontent.com/denisseram/time-i-gram/14a22f2e66006df8a8498e2c0d6f992c5b49a810/unemployment-across-industries.csv",
+            "separator": ",",
+            "dateFields": [
+              "date"
+            ],
+            "sampleLength": 2000,
+            "genomicFields": [
+              "date"
+            ]
+          },
+          "dataTransform": [
+            {
+              "type": "filter",
+              "field": "series",
+              "oneOf": [
+                "Construction"
+              ]
+            }
+          ],
+          "x": {
+            "field": "date",
+            "type": "temporal",
+            "axis": "top",
+            "domain": {
+              "interval": [
+                946713600,
+                1293782400
+              ]
+            }
+          },
+          "y": {
+            "field": "count",
+            "type": "quantitative",
+            "axis": "right"
+          },
+          "color": {
+            "field": "series",
+            "type": "nominal",
+            "domain": [
+              "Government",
+              "Manufacturing",
+              "Construction",
+              "Information",
+              "Finance"
+            ],
+            "legend": true
+          },
+          "mark": "line",
+          "width": 450,
+          "height": 450,
+          "style": {
+            "outline": "none"
+          }
+        },
+        {
+          "data": {
+            "type": "csv-time",
+            "url": "https://raw.githubusercontent.com/denisseram/time-i-gram/14a22f2e66006df8a8498e2c0d6f992c5b49a810/unemployment-across-industries.csv",
+            "separator": ",",
+            "dateFields": [
+              "date"
+            ],
+            "sampleLength": 2000,
+            "genomicFields": [
+              "date"
+            ]
+          },
+          "dataTransform": [
+            {
+              "type": "filter",
+              "field": "series",
+              "oneOf": [
+                "Information"
+              ]
+            }
+          ],
+          "x": {
+            "field": "date",
+            "type": "temporal",
+            "axis": "top",
+            "domain": {
+              "interval": [
+                946713600,
+                1293782400
+              ]
+            }
+          },
+          "y": {
+            "field": "count",
+            "type": "quantitative",
+            "axis": "right"
+          },
+          "color": {
+            "field": "series",
+            "type": "nominal",
+            "domain": [
+              "Government",
+              "Manufacturing",
+              "Construction",
+              "Information",
+              "Finance"
+            ],
+            "legend": true
+          },
+          "mark": "line",
+          "width": 450,
+          "height": 450,
+          "style": {
+            "outline": "none"
+          }
+        },
+        {
+          "data": {
+            "type": "csv-time",
+            "url": "https://raw.githubusercontent.com/denisseram/time-i-gram/14a22f2e66006df8a8498e2c0d6f992c5b49a810/unemployment-across-industries.csv",
+            "separator": ",",
+            "dateFields": [
+              "date"
+            ],
+            "sampleLength": 2000,
+            "genomicFields": [
+              "date"
+            ]
+          },
+          "dataTransform": [
+            {
+              "type": "filter",
+              "field": "series",
+              "oneOf": [
+                "Finance"
+              ]
+            }
+          ],
+          "x": {
+            "field": "date",
+            "type": "temporal",
+            "axis": "top",
+            "domain": {
+              "interval": [
+                946713600,
+                1293782400
+              ]
+            }
+          },
+          "y": {
+            "field": "count",
+            "type": "quantitative",
+            "axis": "right"
+          },
+          "color": {
+            "field": "series",
+            "type": "nominal",
+            "domain": [
+              "Government",
+              "Manufacturing",
+              "Construction",
+              "Information",
+              "Finance"
+            ],
+            "legend": true
+          },
+          "mark": "line",
+          "width": 450,
+          "height": 450,
+          "style": {
+            "outline": "none"
+          }
+        },
+        {
+          "mark": "brush",
+          "x": {
+            "linkingId": "detail-link"
+          },
+          "color": {
+            "value": "steelBlue"
+          }
+        }
+      ]
+    },
+    {
+      "arrangement": "vertical",
+      "views": [
+        {
+          "title": "Public & Industrial Sectors",
+          "subtitle": "Monthly unemployed persons (thousands) in Government, Manufacturing, and Construction",
+          "alignment": "overlay",
+          "width": 500,
+          "height": 130,
+          "tracks": [
+            {
+              "data": {
+                "type": "csv-time",
+                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram/14a22f2e66006df8a8498e2c0d6f992c5b49a810/unemployment-across-industries.csv",
+                "separator": ",",
+                "dateFields": [
+                  "date"
+                ],
+                "sampleLength": 2000,
+                "genomicFields": [
+                  "date"
+                ]
+              },
+              "dataTransform": [
+                {
+                  "type": "filter",
+                  "field": "series",
+                  "oneOf": [
+                    "Government"
+                  ]
+                }
+              ],
+              "x": {
+                "field": "date",
+                "type": "temporal",
+                "axis": "bottom",
+                "domain": {
+                  "interval": [
+                    946713600,
+                    1293782400
+                  ]
+                },
+                "linkingId": "detail-link"
+              },
+              "y": {
+                "field": "count",
+                "type": "quantitative",
+                "axis": "left"
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "domain": [
+                  "Government",
+                  "Manufacturing",
+                  "Construction",
+                  "Information",
+                  "Finance"
+                ]
+              },
+              "mark": "area",
+              "opacity": {
+                "value": 0.3
+              },
+              "width": 500,
+              "height": 130,
+              "style": {
+                "outline": "none"
+              }
+            },
+            {
+              "data": {
+                "type": "csv-time",
+                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram/14a22f2e66006df8a8498e2c0d6f992c5b49a810/unemployment-across-industries.csv",
+                "separator": ",",
+                "dateFields": [
+                  "date"
+                ],
+                "sampleLength": 2000,
+                "genomicFields": [
+                  "date"
+                ]
+              },
+              "dataTransform": [
+                {
+                  "type": "filter",
+                  "field": "series",
+                  "oneOf": [
+                    "Government"
+                  ]
+                }
+              ],
+              "x": {
+                "field": "date",
+                "type": "temporal",
+                "axis": "bottom",
+                "domain": {
+                  "interval": [
+                    946713600,
+                    1293782400
+                  ]
+                },
+                "linkingId": "detail-link"
+              },
+              "y": {
+                "field": "count",
+                "type": "quantitative",
+                "axis": "left"
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "domain": [
+                  "Government",
+                  "Manufacturing",
+                  "Construction",
+                  "Information",
+                  "Finance"
+                ]
+              },
+              "mark": "line",
+              "size": {
+                "value": 1.5
+              },
+              "width": 500,
+              "height": 130,
+              "style": {
+                "outline": "none"
+              }
+            },
+            {
+              "data": {
+                "type": "csv-time",
+                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram/14a22f2e66006df8a8498e2c0d6f992c5b49a810/unemployment-across-industries.csv",
+                "separator": ",",
+                "dateFields": [
+                  "date"
+                ],
+                "sampleLength": 2000,
+                "genomicFields": [
+                  "date"
+                ]
+              },
+              "dataTransform": [
+                {
+                  "type": "filter",
+                  "field": "series",
+                  "oneOf": [
+                    "Manufacturing"
+                  ]
+                }
+              ],
+              "x": {
+                "field": "date",
+                "type": "temporal",
+                "axis": "bottom",
+                "domain": {
+                  "interval": [
+                    946713600,
+                    1293782400
+                  ]
+                },
+                "linkingId": "detail-link"
+              },
+              "y": {
+                "field": "count",
+                "type": "quantitative",
+                "axis": "left"
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "domain": [
+                  "Government",
+                  "Manufacturing",
+                  "Construction",
+                  "Information",
+                  "Finance"
+                ]
+              },
+              "mark": "area",
+              "opacity": {
+                "value": 0.3
+              },
+              "width": 500,
+              "height": 130,
+              "style": {
+                "outline": "none"
+              }
+            },
+            {
+              "data": {
+                "type": "csv-time",
+                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram/14a22f2e66006df8a8498e2c0d6f992c5b49a810/unemployment-across-industries.csv",
+                "separator": ",",
+                "dateFields": [
+                  "date"
+                ],
+                "sampleLength": 2000,
+                "genomicFields": [
+                  "date"
+                ]
+              },
+              "dataTransform": [
+                {
+                  "type": "filter",
+                  "field": "series",
+                  "oneOf": [
+                    "Manufacturing"
+                  ]
+                }
+              ],
+              "x": {
+                "field": "date",
+                "type": "temporal",
+                "axis": "bottom",
+                "domain": {
+                  "interval": [
+                    946713600,
+                    1293782400
+                  ]
+                },
+                "linkingId": "detail-link"
+              },
+              "y": {
+                "field": "count",
+                "type": "quantitative",
+                "axis": "left"
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "domain": [
+                  "Government",
+                  "Manufacturing",
+                  "Construction",
+                  "Information",
+                  "Finance"
+                ]
+              },
+              "mark": "line",
+              "size": {
+                "value": 1.5
+              },
+              "width": 500,
+              "height": 130,
+              "style": {
+                "outline": "none"
+              }
+            },
+            {
+              "data": {
+                "type": "csv-time",
+                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram/14a22f2e66006df8a8498e2c0d6f992c5b49a810/unemployment-across-industries.csv",
+                "separator": ",",
+                "dateFields": [
+                  "date"
+                ],
+                "sampleLength": 2000,
+                "genomicFields": [
+                  "date"
+                ]
+              },
+              "dataTransform": [
+                {
+                  "type": "filter",
+                  "field": "series",
+                  "oneOf": [
+                    "Construction"
+                  ]
+                }
+              ],
+              "x": {
+                "field": "date",
+                "type": "temporal",
+                "axis": "bottom",
+                "domain": {
+                  "interval": [
+                    946713600,
+                    1293782400
+                  ]
+                },
+                "linkingId": "detail-link"
+              },
+              "y": {
+                "field": "count",
+                "type": "quantitative",
+                "axis": "left"
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "domain": [
+                  "Government",
+                  "Manufacturing",
+                  "Construction",
+                  "Information",
+                  "Finance"
+                ]
+              },
+              "mark": "area",
+              "opacity": {
+                "value": 0.3
+              },
+              "width": 500,
+              "height": 130,
+              "style": {
+                "outline": "none"
+              }
+            },
+            {
+              "data": {
+                "type": "csv-time",
+                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram/14a22f2e66006df8a8498e2c0d6f992c5b49a810/unemployment-across-industries.csv",
+                "separator": ",",
+                "dateFields": [
+                  "date"
+                ],
+                "sampleLength": 2000,
+                "genomicFields": [
+                  "date"
+                ]
+              },
+              "dataTransform": [
+                {
+                  "type": "filter",
+                  "field": "series",
+                  "oneOf": [
+                    "Construction"
+                  ]
+                }
+              ],
+              "x": {
+                "field": "date",
+                "type": "temporal",
+                "axis": "bottom",
+                "domain": {
+                  "interval": [
+                    946713600,
+                    1293782400
+                  ]
+                },
+                "linkingId": "detail-link"
+              },
+              "y": {
+                "field": "count",
+                "type": "quantitative",
+                "axis": "left"
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "domain": [
+                  "Government",
+                  "Manufacturing",
+                  "Construction",
+                  "Information",
+                  "Finance"
+                ]
+              },
+              "mark": "line",
+              "size": {
+                "value": 1.5
+              },
+              "width": 500,
+              "height": 130,
+              "style": {
+                "outline": "none"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Service & Knowledge Sectors",
+          "subtitle": "Monthly unemployed persons (thousands) in Information and Finance",
+          "alignment": "overlay",
+          "width": 500,
+          "height": 130,
+          "tracks": [
+            {
+              "data": {
+                "type": "csv-time",
+                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram/14a22f2e66006df8a8498e2c0d6f992c5b49a810/unemployment-across-industries.csv",
+                "separator": ",",
+                "dateFields": [
+                  "date"
+                ],
+                "sampleLength": 2000,
+                "genomicFields": [
+                  "date"
+                ]
+              },
+              "dataTransform": [
+                {
+                  "type": "filter",
+                  "field": "series",
+                  "oneOf": [
+                    "Information"
+                  ]
+                }
+              ],
+              "x": {
+                "field": "date",
+                "type": "temporal",
+                "axis": "bottom",
+                "domain": {
+                  "interval": [
+                    946713600,
+                    1293782400
+                  ]
+                },
+                "linkingId": "detail-link"
+              },
+              "y": {
+                "field": "count",
+                "type": "quantitative",
+                "axis": "left"
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "domain": [
+                  "Government",
+                  "Manufacturing",
+                  "Construction",
+                  "Information",
+                  "Finance"
+                ]
+              },
+              "mark": "area",
+              "opacity": {
+                "value": 0.3
+              },
+              "width": 500,
+              "height": 130,
+              "style": {
+                "outline": "none"
+              }
+            },
+            {
+              "data": {
+                "type": "csv-time",
+                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram/14a22f2e66006df8a8498e2c0d6f992c5b49a810/unemployment-across-industries.csv",
+                "separator": ",",
+                "dateFields": [
+                  "date"
+                ],
+                "sampleLength": 2000,
+                "genomicFields": [
+                  "date"
+                ]
+              },
+              "dataTransform": [
+                {
+                  "type": "filter",
+                  "field": "series",
+                  "oneOf": [
+                    "Information"
+                  ]
+                }
+              ],
+              "x": {
+                "field": "date",
+                "type": "temporal",
+                "axis": "bottom",
+                "domain": {
+                  "interval": [
+                    946713600,
+                    1293782400
+                  ]
+                },
+                "linkingId": "detail-link"
+              },
+              "y": {
+                "field": "count",
+                "type": "quantitative",
+                "axis": "left"
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "domain": [
+                  "Government",
+                  "Manufacturing",
+                  "Construction",
+                  "Information",
+                  "Finance"
+                ]
+              },
+              "mark": "line",
+              "size": {
+                "value": 1.5
+              },
+              "width": 500,
+              "height": 130,
+              "style": {
+                "outline": "none"
+              }
+            },
+            {
+              "data": {
+                "type": "csv-time",
+                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram/14a22f2e66006df8a8498e2c0d6f992c5b49a810/unemployment-across-industries.csv",
+                "separator": ",",
+                "dateFields": [
+                  "date"
+                ],
+                "sampleLength": 2000,
+                "genomicFields": [
+                  "date"
+                ]
+              },
+              "dataTransform": [
+                {
+                  "type": "filter",
+                  "field": "series",
+                  "oneOf": [
+                    "Finance"
+                  ]
+                }
+              ],
+              "x": {
+                "field": "date",
+                "type": "temporal",
+                "axis": "bottom",
+                "domain": {
+                  "interval": [
+                    946713600,
+                    1293782400
+                  ]
+                },
+                "linkingId": "detail-link"
+              },
+              "y": {
+                "field": "count",
+                "type": "quantitative",
+                "axis": "left"
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "domain": [
+                  "Government",
+                  "Manufacturing",
+                  "Construction",
+                  "Information",
+                  "Finance"
+                ]
+              },
+              "mark": "area",
+              "opacity": {
+                "value": 0.3
+              },
+              "width": 500,
+              "height": 130,
+              "style": {
+                "outline": "none"
+              }
+            },
+            {
+              "data": {
+                "type": "csv-time",
+                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram/14a22f2e66006df8a8498e2c0d6f992c5b49a810/unemployment-across-industries.csv",
+                "separator": ",",
+                "dateFields": [
+                  "date"
+                ],
+                "sampleLength": 2000,
+                "genomicFields": [
+                  "date"
+                ]
+              },
+              "dataTransform": [
+                {
+                  "type": "filter",
+                  "field": "series",
+                  "oneOf": [
+                    "Finance"
+                  ]
+                }
+              ],
+              "x": {
+                "field": "date",
+                "type": "temporal",
+                "axis": "bottom",
+                "domain": {
+                  "interval": [
+                    946713600,
+                    1293782400
+                  ]
+                },
+                "linkingId": "detail-link"
+              },
+              "y": {
+                "field": "count",
+                "type": "quantitative",
+                "axis": "left"
+              },
+              "color": {
+                "field": "series",
+                "type": "nominal",
+                "domain": [
+                  "Government",
+                  "Manufacturing",
+                  "Construction",
+                  "Information",
+                  "Finance"
+                ]
+              },
+              "mark": "line",
+              "size": {
+                "value": 1.5
+              },
+              "width": 500,
+              "height": 130,
+              "style": {
+                "outline": "none"
+              }
+            }
+          ]
+        },
+        {
+          "title": "Timeline Overview",
+          "subtitle": "Aggregate unemployment count \u2014 drag to select a time window",
+          "alignment": "overlay",
+          "width": 500,
+          "height": 60,
+          "tracks": [
+            {
+              "data": {
+                "type": "csv-time",
+                "url": "https://raw.githubusercontent.com/denisseram/time-i-gram/14a22f2e66006df8a8498e2c0d6f992c5b49a810/unemployment-across-industries.csv",
+                "separator": ",",
+                "dateFields": [
+                  "date"
+                ],
+                "sampleLength": 2000,
+                "genomicFields": [
+                  "date"
+                ]
+              },
+              "x": {
+                "field": "date",
+                "type": "temporal",
+                "axis": "bottom",
+                "domain": {
+                  "interval": [
+                    946713600,
+                    1293782400
+                  ]
+                }
+              },
+              "y": {
+                "field": "count",
+                "type": "quantitative",
+                "axis": "none"
+              },
+              "color": {
+                "value": "#94a3b8"
+              },
+              "mark": "bar",
+              "width": 500,
+              "height": 60,
+              "style": {
+                "outline": "none"
+              }
+            },
+            {
+              "mark": "brush",
+              "x": {
+                "linkingId": "detail-link"
+              },
+              "color": {
+                "value": "steelBlue"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

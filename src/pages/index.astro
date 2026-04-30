@@ -1,0 +1,208 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+	<main class="home-container">
+		<header class="hero">
+			<h1>time-i-gram</h1>
+			<p class="tagline">A visualization grammar for temporal data</p>
+			<p class="description">
+				Explore interactive examples showcasing the capabilities of time-i-gram, a grammar designed
+				for specifying temporal visualizations with linked interactions and multiple coordinated views.
+			</p>
+		</header>
+
+		<section class="examples-grid">
+			<a href="/examples/seattle-weather/" class="demo-card">
+				<h2>Seattle Weather</h2>
+				<p>
+					Explore daily weather patterns with linked precipitation, temperature, and weather condition
+					views spanning 2011–2014.
+				</p>
+				<span class="tag">Linked Views</span>
+				<span class="tag">Categorical</span>
+			</a>
+
+			<a href="/examples/solar-power/" class="demo-card">
+				<h2>Solar Power & Weather</h2>
+				<p>
+					Track photovoltaic energy generation alongside environmental factors across 2022 with brush-based
+					zoom coordination.
+				</p>
+				<span class="tag">Brush Interaction</span>
+				<span class="tag">Multi-View</span>
+			</a>
+
+			<a href="/examples/taxi-trips/" class="demo-card">
+				<h2>NYC Taxi Trips</h2>
+				<p>
+					Analyze trip duration patterns using temporal interval encoding with within-link marks showing
+					pickup-to-dropoff connections.
+				</p>
+				<span class="tag">Temporal Intervals</span>
+				<span class="tag">Within-Links</span>
+			</a>
+
+			<a href="/examples/flu-trends/" class="demo-card">
+				<h2>Flu Trends</h2>
+				<p>
+					Compare influenza A patterns across multiple years using circular layout for seasonal analysis
+					alongside linear detail views.
+				</p>
+				<span class="tag">Circular Layout</span>
+				<span class="tag">Multiple Scales</span>
+			</a>
+
+			<a href="/examples/fitbit/" class="demo-card">
+				<h2>Fitbit Health Data</h2>
+				<p>
+					Monitor heart rate and daily activity metrics with both linear and circular temporal
+					representations at different granularities.
+				</p>
+				<span class="tag">Multi-Granularity</span>
+				<span class="tag">Health Metrics</span>
+			</a>
+
+			<a href="/examples/unemployment/" class="demo-card">
+				<h2>U.S. Unemployment</h2>
+				<p>
+					Investigate sector-specific unemployment patterns during the 2008 financial crisis using
+					coordinated circular and detail views with linked brushing.
+				</p>
+				<span class="tag">Circular Brushing</span>
+				<span class="tag">Sector Analysis</span>
+			</a>
+		</section>
+
+		<footer class="info-section">
+			<h2>About time-i-gram</h2>
+			<p>
+				time-i-gram is a declarative grammar for creating temporal visualizations with support for:
+			</p>
+			<ul>
+				<li>Multiple coordinated views with linked interactions</li>
+				<li>Circular and linear layouts for temporal data</li>
+				<li>Temporal intervals and within-link marks</li>
+				<li>Brush-based filtering and zoom</li>
+				<li>Data-driven styling and transformations</li>
+				<li>Time-series specific marks and encodings</li>
+			</ul>
+		</footer>
+	</main>
+</Layout>
+
+<style>
+	.home-container {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 2rem 1rem;
+	}
+
+	.hero {
+		text-align: center;
+		margin-bottom: 4rem;
+		padding: 2rem 0;
+	}
+
+	.hero h1 {
+		font-size: 3rem;
+		margin: 0 0 0.5rem 0;
+		background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+		-webkit-background-clip: text;
+		-webkit-text-fill-color: transparent;
+		background-clip: text;
+	}
+
+	.tagline {
+		font-size: 1.3rem;
+		color: #666;
+		margin: 0 0 1rem 0;
+		font-weight: 500;
+	}
+
+	.description {
+		font-size: 1rem;
+		color: #888;
+		max-width: 600px;
+		margin: 1rem auto 0;
+		line-height: 1.6;
+	}
+
+	.examples-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+		gap: 1.5rem;
+		margin: 3rem 0;
+	}
+
+	.demo-card {
+		display: block;
+		padding: 1.5rem;
+		border: 1px solid #e5e7eb;
+		border-radius: 8px;
+		text-decoration: none;
+		color: inherit;
+		background: white;
+		transition: all 0.3s ease;
+		cursor: pointer;
+	}
+
+	.demo-card:hover {
+		border-color: #667eea;
+		box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+		transform: translateY(-2px);
+	}
+
+	.demo-card h2 {
+		margin: 0 0 0.5rem 0;
+		font-size: 1.3rem;
+		color: #1a1a1a;
+	}
+
+	.demo-card p {
+		color: #666;
+		margin: 0.5rem 0 1rem 0;
+		font-size: 0.95rem;
+		line-height: 1.5;
+	}
+
+	.tag {
+		display: inline-block;
+		background: #f0f0f0;
+		color: #555;
+		padding: 0.25rem 0.75rem;
+		border-radius: 12px;
+		font-size: 0.75rem;
+		font-weight: 600;
+		margin-right: 0.5rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.info-section {
+		margin-top: 4rem;
+		padding: 2rem;
+		background: #f9f9f9;
+		border-radius: 8px;
+	}
+
+	.info-section h2 {
+		margin-top: 0;
+		color: #333;
+	}
+
+	.info-section p {
+		color: #666;
+		margin: 1rem 0;
+	}
+
+	.info-section ul {
+		color: #666;
+		line-height: 1.8;
+		margin: 1rem 0;
+	}
+
+	.info-section li {
+		margin: 0.5rem 0;
+	}
+</style>

@@ -1,0 +1,67 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import GoslingDemo from '../../components/GoslingDemo';
+import spec from '../../data/specs/fitbit.json';
+---
+
+<DemoLayout
+  title="Fitbit Activity Data"
+  description="Monitor heart rate and daily activity metrics over several months."
+>
+  <GoslingDemo
+    client:load
+    spec={spec}
+    title="Fitbit Health & Activity Monitoring"
+    description="This example combines multiple data types and temporal scales: fine-grained heart rate measurements and coarser daily activity summaries. The left panel shows linear timelines while the right displays a circular view of heart rate variation."
+  />
+  
+  <section class="info">
+    <h3>About This Example</h3>
+    <p>
+      This visualization integrates personal health data from a Fitbit wearable device, demonstrating how
+      time-i-gram can coordinate views across different temporal granularities—from second-level heart rate
+      data to daily activity summaries.
+    </p>
+    <p>
+      <strong>Data Layers:</strong>
+    </p>
+    <ul>
+      <li><strong>Heart Rate (Linear):</strong> Second-by-second measurements showing heart rate variability</li>
+      <li><strong>Daily Activity:</strong> Daily step count and active minutes with color-coded calorie burning</li>
+      <li><strong>Heart Rate (Circular):</strong> The same heart rate data in a circular layout reveals patterns in how heart rate varies throughout the measurement period</li>
+    </ul>
+    <p>
+      <strong>Interaction:</strong> Use the timeline to zoom into specific days and observe detailed heart rate patterns.
+      The circular view provides an alternative perspective on the same temporal data.
+    </p>
+  </section>
+</DemoLayout>
+
+<style>
+  .info {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: #f5f5f5;
+    border-radius: 8px;
+    max-width: 900px;
+  }
+
+  .info h3 {
+    margin-top: 0;
+    color: #333;
+  }
+
+  .info p {
+    color: #666;
+    line-height: 1.6;
+  }
+
+  .info ul {
+    color: #666;
+    line-height: 1.8;
+  }
+
+  .info li {
+    margin: 0.5rem 0;
+  }
+</style>

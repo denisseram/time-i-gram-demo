@@ -1,0 +1,65 @@
+---
+import Layout from './Layout.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Layout>
+  <main class="demo-container">
+    <div class="demo-header">
+      <h1>{title}</h1>
+      {description && <p class="subtitle">{description}</p>}
+      <a href="/" class="back-link">← Back to Examples</a>
+    </div>
+    <div class="demo-content">
+      <slot />
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .demo-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .demo-header {
+    margin-bottom: 3rem;
+  }
+
+  .demo-header h1 {
+    margin: 0 0 0.5rem 0;
+    font-size: 2rem;
+    color: #1a1a1a;
+  }
+
+  .subtitle {
+    margin: 0.5rem 0 1rem 0;
+    color: #666;
+    font-size: 1.1rem;
+  }
+
+  .back-link {
+    display: inline-block;
+    margin-top: 1rem;
+    color: #0066cc;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+
+  .back-link:hover {
+    color: #0052a3;
+    text-decoration: underline;
+  }
+
+  .demo-content {
+    padding: 1rem 0;
+  }
+</style>

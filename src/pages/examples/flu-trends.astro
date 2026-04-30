@@ -1,0 +1,67 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import GoslingDemo from '../../components/GoslingDemo';
+import spec from '../../data/specs/flu-trends.json';
+---
+
+<DemoLayout
+  title="Flu Trends Analysis"
+  description="Explore influenza patterns across multiple years using circular and linear layouts."
+>
+  <GoslingDemo
+    client:load
+    spec={spec}
+    title="WHO Influenza A Trends (2010–2014)"
+    description="This visualization demonstrates the power of coordinating multiple layouts—circular, horizontal, and linear—to reveal patterns in seasonal disease data. The circular view shows seasonal cycles, while linear views provide detailed temporal context."
+  />
+  
+  <section class="info">
+    <h3>About This Example</h3>
+    <p>
+      This complex visualization combines multiple perspectives on influenza A data from the USA.
+      Each year is represented with a distinct color, allowing easy comparison of seasonal patterns
+      across different years and at different time scales.
+    </p>
+    <p>
+      <strong>Multiple Views:</strong>
+    </p>
+    <ul>
+      <li><strong>Circular View (top):</strong> Shows the weekly progression of influenza cases arranged in a circle, where each full rotation represents one week, revealing cyclical patterns</li>
+      <li><strong>Comparative Lines (middle):</strong> Overlaps linear traces for year-over-year comparison</li>
+      <li><strong>Timeline (bottom):</strong> Aggregate view with year markers and weekly annotations for reference</li>
+    </ul>
+    <p>
+      <strong>Design Pattern:</strong> The use of circular layout in combination with year-based color encoding
+      makes it easy to spot when peak flu seasons occur and how they vary year to year.
+    </p>
+  </section>
+</DemoLayout>
+
+<style>
+  .info {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: #f5f5f5;
+    border-radius: 8px;
+    max-width: 900px;
+  }
+
+  .info h3 {
+    margin-top: 0;
+    color: #333;
+  }
+
+  .info p {
+    color: #666;
+    line-height: 1.6;
+  }
+
+  .info ul {
+    color: #666;
+    line-height: 1.8;
+  }
+
+  .info li {
+    margin: 0.5rem 0;
+  }
+</style>

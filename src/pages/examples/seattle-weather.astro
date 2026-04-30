@@ -1,0 +1,48 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import GoslingDemo from '../../components/GoslingDemo';
+import spec from '../../data/specs/seattle-weather.json';
+---
+
+<DemoLayout
+  title="Seattle Weather"
+  description="Explore daily weather patterns in Seattle from 2011 to 2014."
+>
+  <GoslingDemo
+    client:load
+    spec={spec}
+    title="Seattle Weather Patterns"
+    description="This visualization shows three linked weather metrics: precipitation (bar chart), temperature ranges (line chart), and weather conditions (categorical view). Use the timeline to zoom into specific periods."
+  />
+  
+  <section class="info">
+    <h3>About This Example</h3>
+    <p>
+      This demo illustrates how time-i-gram can coordinate multiple temporal views with linked interactions.
+      The data spans from January 2011 to December 2014, showing seasonal weather patterns in Seattle.
+    </p>
+    <p>
+      <strong>Interaction:</strong> Zoom and pan across the timeline to explore weather patterns at different temporal scales.
+    </p>
+  </section>
+</DemoLayout>
+
+<style>
+  .info {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: #f5f5f5;
+    border-radius: 8px;
+    max-width: 900px;
+  }
+
+  .info h3 {
+    margin-top: 0;
+    color: #333;
+  }
+
+  .info p {
+    color: #666;
+    line-height: 1.6;
+  }
+</style>

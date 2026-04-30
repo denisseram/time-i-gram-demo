@@ -1,0 +1,129 @@
+{
+  "_comment": "Initial domain configuration: Set the start and end dates to control the visible range on load. Dates are converted to Unix timestamps. Format: YYYY-MM-DD",
+  "_initialDomain": {
+    "start": "2016-04-26",
+    "end": "2016-06-24"
+  },
+  "views": [
+    {
+      "spacing": 0,
+      "width": 800,
+      "title": "Trip Duration in Detail",
+      "data": {
+        "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/main/4_nyc-taxi-trip/nyc_taxi_trip_duration.csv",
+        "type": "csv-time",
+        "dateFields": [
+          "pickup_datetime",
+          "dropoff_datetime"
+        ],
+        "interval": [
+          "pickup_datetime",
+          "dropoff_datetime"
+        ]
+      },
+      "tracks": [
+        {
+          "dataTransform": [
+            {
+              "type": "filter",
+              "field": "vendor_id",
+              "oneOf": [
+                "1"
+              ]
+            }
+          ],
+          "mark": "withinLink",
+          "x": {
+            "field": "pickup_datetime",
+            "type": "temporal",
+            "axis": "none",
+            "linkingId": "1"
+          },
+          "x1": {
+            "field": "dropoff_datetime",
+            "type": "temporal"
+          },
+          "stroke": {
+            "value": "steelblue"
+          },
+          "style": {
+            "linkStyle": "elliptical"
+          }
+        }
+      ]
+    },
+    {
+      "alignment": "overlay",
+      "title": "Trip Duration",
+      "width": 800,
+      "height": 160,
+      "data": {
+        "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/main/4_nyc-taxi-trip/nyc_taxi_trip_duration.csv",
+        "type": "csv-time",
+        "dateFields": [
+          "pickup_datetime",
+          "dropoff_datetime"
+        ],
+        "interval": [
+          "pickup_datetime",
+          "dropoff_datetime"
+        ]
+      },
+      "x": {
+        "field": "pickup_datetime",
+        "type": "temporal",
+        "axis": "bottom",
+        "linkingId": "1"
+      },
+      "tracks": [
+        {
+          "dataTransform": [
+            {
+              "type": "filter",
+              "field": "vendor_id",
+              "oneOf": [
+                "1"
+              ]
+            }
+          ],
+          "mark": "bar",
+          "y": {
+            "field": "trip_duration",
+            "type": "quantitative"
+          },
+          "stroke": {
+            "field": "passenger_count",
+            "type": "nominal",
+            "domain": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "legend": true
+          },
+          "color": {
+            "field": "passenger_count",
+            "type": "nominal",
+            "domain": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "legend": true
+          },
+          "strokeWidth": {
+            "value": 3
+          }
+        }
+      ]
+    }
+  ]
+}

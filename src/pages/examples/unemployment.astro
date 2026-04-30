@@ -1,0 +1,69 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import GoslingDemo from '../../components/GoslingDemo';
+import spec from '../../data/specs/unemployment.json';
+---
+
+<DemoLayout
+  title="U.S. Unemployment Analysis"
+  description="Explore unemployment trends across different industry sectors from 2000 to 2010."
+>
+  <GoslingDemo
+    client:load
+    spec={spec}
+    title="U.S. Unemployment Across Industries (2000–2010)"
+    description="This comprehensive visualization combines a circular overview with detailed linear panels. The circular layout reveals cyclical patterns in industry employment, while linked detail views show sector-specific trends. Use the brush to zoom across all views simultaneously."
+  />
+  
+  <section class="info">
+    <h3>About This Example</h3>
+    <p>
+      This visualization demonstrates advanced linked interaction patterns in time-i-gram. It combines
+      multiple layout types and temporal scales to tell a story about economic cycles across different
+      industry sectors during the 2008 financial crisis period.
+    </p>
+    <p>
+      <strong>Key Components:</strong>
+    </p>
+    <ul>
+      <li><strong>Circular Overview (left):</strong> Shows all five industries in a circular layout, making seasonal cycles immediately visible</li>
+      <li><strong>Public & Industrial Detail (top-right):</strong> Focuses on Government, Manufacturing, and Construction sectors with area and line marks for multi-layer insights</li>
+      <li><strong>Service & Knowledge Detail (middle-right):</strong> Highlights Information and Finance sectors affected differently by the crisis</li>
+      <li><strong>Timeline Overview (bottom-right):</strong> Aggregate unemployment across all sectors with brush for navigation</li>
+    </ul>
+    <p>
+      <strong>Interaction:</strong> The brush in the circular overview or timeline lets you select a time window,
+      and all linked views update to show only that period. Notice how different sectors were affected
+      differently by the 2008 financial crisis.
+    </p>
+  </section>
+</DemoLayout>
+
+<style>
+  .info {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: #f5f5f5;
+    border-radius: 8px;
+    max-width: 1050px;
+  }
+
+  .info h3 {
+    margin-top: 0;
+    color: #333;
+  }
+
+  .info p {
+    color: #666;
+    line-height: 1.6;
+  }
+
+  .info ul {
+    color: #666;
+    line-height: 1.8;
+  }
+
+  .info li {
+    margin: 0.5rem 0;
+  }
+</style>

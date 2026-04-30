@@ -1,0 +1,36 @@
+/* Gosling Demo Component Styles */
+
+.gosling-demo-wrapper {
+  width: 100%;
+  padding: 1rem 0;
+}
+
+.gosling-demo-wrapper h2 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+  color: #1a1a1a;
+}
+
+.gosling-demo-wrapper .description {
+  color: #666;
+  margin: 0.5rem 0 1.5rem 0;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.gosling-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+/* Ensure visualizations are responsive */
+.gosling-container svg {
+  max-width: 100%;
+  height: auto;
+}

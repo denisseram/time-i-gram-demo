@@ -1,0 +1,67 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import GoslingDemo from '../../components/GoslingDemo';
+import spec from '../../data/specs/solar-power.json';
+---
+
+<DemoLayout
+  title="Solar Power & Weather"
+  description="Track solar power generation, consumption, and weather patterns throughout 2022."
+>
+  <GoslingDemo
+    client:load
+    spec={spec}
+    title="Solar Power Generation & Environmental Data"
+    description="This example demonstrates a multi-view analysis of photovoltaic system performance linked with weather data. The brush on the overview chart lets you zoom into specific time periods across all views simultaneously."
+  />
+  
+  <section class="info">
+    <h3>About This Example</h3>
+    <p>
+      This visualization combines energy generation data with environmental factors to reveal relationships
+      between solar output and weather conditions. The data spans the full year 2022, allowing observation of
+      seasonal patterns in solar power generation.
+    </p>
+    <p>
+      <strong>Key Views:</strong>
+    </p>
+    <ul>
+      <li><strong>Overview:</strong> Aggregate power generation across the year</li>
+      <li><strong>Grid & Consumption:</strong> Energy fed into the grid vs. self-consumption</li>
+      <li><strong>Generation vs. Sourcing:</strong> Total power generated vs. power obtained from grid</li>
+      <li><strong>Temperature & Weather:</strong> Environmental conditions affecting solar efficiency</li>
+    </ul>
+    <p>
+      <strong>Interaction:</strong> Use the brush in the overview chart to zoom all linked views to a specific time window.
+    </p>
+  </section>
+</DemoLayout>
+
+<style>
+  .info {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: #f5f5f5;
+    border-radius: 8px;
+    max-width: 900px;
+  }
+
+  .info h3 {
+    margin-top: 0;
+    color: #333;
+  }
+
+  .info p {
+    color: #666;
+    line-height: 1.6;
+  }
+
+  .info ul {
+    color: #666;
+    line-height: 1.8;
+  }
+
+  .info li {
+    margin: 0.5rem 0;
+  }
+</style>

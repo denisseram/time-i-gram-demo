@@ -1,0 +1,54 @@
+---
+import DemoLayout from '../../layouts/DemoLayout.astro';
+import GoslingDemo from '../../components/GoslingDemo';
+import spec from '../../data/specs/taxi-trips.json';
+---
+
+<DemoLayout
+  title="NYC Taxi Trip Duration"
+  description="Analyze trip durations and patterns from New York City taxi data."
+>
+  <GoslingDemo
+    client:load
+    spec={spec}
+    title="Taxi Trip Duration Analysis"
+    description="This visualization demonstrates temporal interval encoding using within-link marks and linked interaction. The top view shows the relationship between pickup and dropoff times, while the bottom view displays trip duration statistics colored by passenger count."
+  />
+  
+  <section class="info">
+    <h3>About This Example</h3>
+    <p>
+      This example showcases how time-i-gram handles temporal intervals—trips that span from pickup to
+      dropoff. The within-link marks in the detail view directly connect pickup and dropoff times,
+      providing a different perspective on trip dynamics compared to traditional time-series plots.
+    </p>
+    <p>
+      The data comes from NYC taxi trips recorded between August 2016 and December 2016, focusing on
+      a single vendor for clarity.
+    </p>
+    <p>
+      <strong>Interaction:</strong> Zoom and pan on the timeline to see how trip patterns evolve. The
+      detail view automatically shows or hides the within-link connections based on zoom level for visual clarity.
+    </p>
+  </section>
+</DemoLayout>
+
+<style>
+  .info {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: #f5f5f5;
+    border-radius: 8px;
+    max-width: 900px;
+  }
+
+  .info h3 {
+    margin-top: 0;
+    color: #333;
+  }
+
+  .info p {
+    color: #666;
+    line-height: 1.6;
+  }
+</style>

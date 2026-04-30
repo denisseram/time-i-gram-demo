@@ -1,0 +1,157 @@
+{
+  "_comment": "Initial domain configuration: Set the start and end dates to control the visible range on load. Dates are converted to Unix timestamps. Format: YYYY-MM-DD",
+  "_initialDomain": {
+    "start": "2013-01-01",
+    "end": "2014-01-01"
+  },
+  "views": [
+    {
+      "alignment": "overlay",
+      "data": {
+        "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/main/1_seattle-weather/seattle-weather.csv",
+        "type": "csv-time",
+        "dateFields": [
+          "date"
+        ],
+        "yearFirstDate": true
+      },
+      "width": 900,
+      "height": 80,
+      "x": {
+        "field": "date",
+        "type": "temporal",
+        "axis": "bottom",
+        "linkingId": "linked-views"
+      },
+      "tracks": [
+        {
+          "title": "Precipitation",
+          "mark": "bar",
+          "size": {
+            "value": 5
+          },
+          "color": {
+            "value": "#002a33"
+          },
+          "y": {
+            "field": "precipitation",
+            "type": "quantitative"
+          }
+        }
+      ]
+    },
+    {
+      "alignment": "overlay",
+      "title": "Temperature",
+      "data": {
+        "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/main/1_seattle-weather/seattle-weather.csv",
+        "type": "csv-time",
+        "dateFields": [
+          "date"
+        ],
+        "yearFirstDate": true
+      },
+      "mark": "line",
+      "x": {
+        "field": "date",
+        "type": "temporal",
+        "axis": "bottom",
+        "linkingId": "linked-views"
+      },
+      "width": 900,
+      "height": 80,
+      "tracks": [
+        {
+          "color": {
+            "value": "#fd2c3b"
+          },
+          "y": {
+            "field": "temp_max",
+            "type": "quantitative"
+          }
+        },
+        {
+          "color": {
+            "value": "#0f767a"
+          },
+          "y": {
+            "field": "temp_min",
+            "type": "quantitative"
+          }
+        }
+      ]
+    },
+    {
+      "alignment": "overlay",
+      "title": "Weather Condition",
+      "data": {
+        "url": "https://raw.githubusercontent.com/vanessastoiber/thesis-datasets/main/1_seattle-weather/seattle-weather.csv",
+        "type": "csv-time",
+        "dateFields": [
+          "date"
+        ],
+        "yearFirstDate": true
+      },
+      "x": {
+        "field": "date",
+        "type": "temporal",
+        "axis": "bottom",
+        "linkingId": "linked-views"
+      },
+      "width": 900,
+      "height": 80,
+      "tracks": [
+        {
+          "mark": "rect",
+          "color": {
+            "field": "weather",
+            "type": "nominal",
+            "domain": [
+              "drizzle",
+              "rain",
+              "snow",
+              "sun",
+              "fog"
+            ],
+            "range": [
+              "#377750",
+              "#002a33",
+              "#74171f",
+              "#cb4c47",
+              "#35618f"
+            ],
+            "legend": true
+          },
+          "size": {
+            "value": 25
+          }
+        },
+        {
+          "mark": "text",
+          "color": {
+            "field": "weather",
+            "type": "nominal",
+            "domain": [
+              "drizzle",
+              "rain",
+              "snow",
+              "sun",
+              "fog"
+            ],
+            "range": [
+              "#377750",
+              "#002a33",
+              "#74171f",
+              "#cb4c47",
+              "#35618f"
+            ]
+          },
+          "text": {
+            "field": "weather",
+            "type": "nominal"
+          }
+        }
+      ]
+    }
+  ]
+}
