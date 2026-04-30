@@ -1,208 +1,549 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import GoslingDemo from '../components/GoslingDemo';
+
+import fitbitSpec from '../data/specs/fitbit.json';
+import fluTrendsSpec from '../data/specs/flu-trends.json';
+import seattleWeatherSpec from '../data/specs/seattle-weather.json';
+import solarPowerSpec from '../data/specs/solar-power.json';
+import taxiTripsSpec from '../data/specs/taxi-trips.json';
+import unemploymentSpec from '../data/specs/unemployment.json';
+
+const examples = [
+	{
+		id: 'seattle-weather',
+		title: 'Seattle Weather',
+		label: 'Weather patterns',
+		description: 'Daily precipitation, temperature, and weather conditions across coordinated temporal views.',
+		spec: seattleWeatherSpec
+	},
+	{
+		id: 'solar-power',
+		title: 'Solar Power & Weather',
+		label: 'Energy + weather',
+		description: 'Photovoltaic generation and environmental variables explored through linked temporal views.',
+		spec: solarPowerSpec
+	},
+	{
+		id: 'taxi-trips',
+		title: 'NYC Taxi Trips',
+		label: 'Temporal intervals',
+		description: 'Trip intervals and pickup-to-dropoff temporal patterns encoded as event durations.',
+		spec: taxiTripsSpec
+	},
+	{
+		id: 'flu-trends',
+		title: 'Flu Trends',
+		label: 'Seasonality',
+		description: 'Seasonal influenza patterns compared across years with circular and linear views.',
+		spec: fluTrendsSpec
+	},
+	{
+		id: 'fitbit',
+		title: 'Fitbit Health Data',
+		label: 'Health metrics',
+		description: 'Personal health metrics represented across multiple temporal granularities.',
+		spec: fitbitSpec
+	},
+	{
+		id: 'unemployment',
+		title: 'U.S. Unemployment',
+		label: 'Economic trends',
+		description: 'Industry-level unemployment patterns during the 2008 financial crisis.',
+		spec: unemploymentSpec
+	}
+];
 ---
 
 <Layout>
-	<main class="home-container">
-		<header class="hero">
-			<h1>time-i-gram</h1>
-			<p class="tagline">A visualization grammar for temporal data</p>
-			<p class="description">
-				Explore interactive examples showcasing the capabilities of time-i-gram, a grammar designed
-				for specifying temporal visualizations with linked interactions and multiple coordinated views.
-			</p>
-		</header>
+	<header class="site-header">
+		<a class="logo" href="/" aria-label="time-i-gram home">
+			<span>time</span>
+			<span class="dash">-</span>
+			<span class="logo-i">i</span>
+			<span class="dash">-</span>
+			<span>gram</span>
+		</a>
 
-		<section class="examples-grid">
-			<a href="/examples/seattle-weather/" class="demo-card">
-				<h2>Seattle Weather</h2>
-				<p>
-					Explore daily weather patterns with linked precipitation, temperature, and weather condition
-					views spanning 2011–2014.
-				</p>
-				<span class="tag">Linked Views</span>
-				<span class="tag">Categorical</span>
-			</a>
+		<nav>
+			<a href="#overview">Overview</a>
+			<a href="#examples">Examples</a>
+			<a href="#grammar">Grammar</a>
+		</nav>
+	</header>
 
-			<a href="/examples/solar-power/" class="demo-card">
-				<h2>Solar Power & Weather</h2>
-				<p>
-					Track photovoltaic energy generation alongside environmental factors across 2022 with brush-based
-					zoom coordination.
+	<main>
+		<section class="hero" id="overview">
+			<div class="hero-text">
+				<h1>A declarative grammar for interactive visualization of time-based data.</h1>
+				<p class="lead">
+					time-i-gram provides a structured way to specify temporal visualizations, including
+					linear and circular layouts, temporal marks, coordinated views, and linked interactions.
 				</p>
-				<span class="tag">Brush Interaction</span>
-				<span class="tag">Multi-View</span>
-			</a>
+			</div>
 
-			<a href="/examples/taxi-trips/" class="demo-card">
-				<h2>NYC Taxi Trips</h2>
-				<p>
-					Analyze trip duration patterns using temporal interval encoding with within-link marks showing
-					pickup-to-dropoff connections.
-				</p>
-				<span class="tag">Temporal Intervals</span>
-				<span class="tag">Within-Links</span>
-			</a>
+			<div class="hero-figure" id="grammar">
+				<div class="figure-header">
+					<span>Grammar Components</span>
+				</div>
 
-			<a href="/examples/flu-trends/" class="demo-card">
-				<h2>Flu Trends</h2>
-				<p>
-					Compare influenza A patterns across multiple years using circular layout for seasonal analysis
-					alongside linear detail views.
-				</p>
-				<span class="tag">Circular Layout</span>
-				<span class="tag">Multiple Scales</span>
-			</a>
+				<img
+					class="grammar-figure"
+					src="/images/time-i-grammar-components.png"
+					alt="Components of the time-i-gram grammar"
+				/>
 
-			<a href="/examples/fitbit/" class="demo-card">
-				<h2>Fitbit Health Data</h2>
-				<p>
-					Monitor heart rate and daily activity metrics with both linear and circular temporal
-					representations at different granularities.
-				</p>
-				<span class="tag">Multi-Granularity</span>
-				<span class="tag">Health Metrics</span>
-			</a>
-
-			<a href="/examples/unemployment/" class="demo-card">
-				<h2>U.S. Unemployment</h2>
-				<p>
-					Investigate sector-specific unemployment patterns during the 2008 financial crisis using
-					coordinated circular and detail views with linked brushing.
-				</p>
-				<span class="tag">Circular Brushing</span>
-				<span class="tag">Sector Analysis</span>
-			</a>
+				<p class="caption">Main components of the time-i-gram grammar.</p>
+			</div>
 		</section>
 
-		<footer class="info-section">
-			<h2>About time-i-gram</h2>
-			<p>
-				time-i-gram is a declarative grammar for creating temporal visualizations with support for:
-			</p>
-			<ul>
-				<li>Multiple coordinated views with linked interactions</li>
-				<li>Circular and linear layouts for temporal data</li>
-				<li>Temporal intervals and within-link marks</li>
-				<li>Brush-based filtering and zoom</li>
-				<li>Data-driven styling and transformations</li>
-				<li>Time-series specific marks and encodings</li>
-			</ul>
-		</footer>
+		<section class="examples" id="examples">
+			<div class="section-intro">
+				<p class="section-label">Examples</p>
+				<h2>Interactive demonstrations across six datasets</h2>
+				<p>
+					Each example illustrates a different temporal visualization scenario implemented with
+					time-i-gram.
+				</p>
+			</div>
+
+			<div class="example-layout">
+				<div class="example-list">
+					{examples.map((example, index) => (
+						<button
+							class={`example-button ${index === 0 ? 'active' : ''}`}
+							type="button"
+							data-example={index}
+						>
+							<span>{example.title}</span>
+							<small>{example.label}</small>
+						</button>
+					))}
+				</div>
+
+				<div class="example-preview">
+					{examples.map((example, index) => (
+						<article class={`example-panel ${index === 0 ? 'active' : ''}`} data-panel={index}>
+							<div class="example-panel-header">
+								<p class="panel-label">{example.label}</p>
+								<h3>{example.title}</h3>
+								<p>{example.description}</p>
+							</div>
+
+							<div class="example-vis">
+								<GoslingDemo
+									client:only="react"
+									spec={example.spec}
+								/>
+							</div>
+						</article>
+					))}
+				</div>
+			</div>
+		</section>
 	</main>
+
+	<script>
+		const buttons = document.querySelectorAll('.example-button');
+		const panels = document.querySelectorAll('.example-panel');
+
+		buttons.forEach((button) => {
+			button.addEventListener('click', () => {
+				const selected = button.getAttribute('data-example');
+
+				buttons.forEach((btn) => btn.classList.remove('active'));
+				panels.forEach((panel) => panel.classList.remove('active'));
+
+				button.classList.add('active');
+				document.querySelector(`[data-panel="${selected}"]`)?.classList.add('active');
+
+				setTimeout(() => {
+					window.dispatchEvent(new Event('resize'));
+				}, 100);
+			});
+		});
+	</script>
 </Layout>
 
 <style>
-	.home-container {
-		max-width: 1200px;
-		margin: 0 auto;
-		padding: 2rem 1rem;
+@import url('https://fonts.googleapis.com/css2?family=Moderustic:wght@300..800&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Fraunces:opsz,wght,SOFT,WONK@9..144,200,0,1&display=swap');
+
+:global(body) {
+	margin: 0;
+	background: #f6f6f3;
+	color: #161616;
+	font-family:
+		Inter,
+		-apple-system,
+		BlinkMacSystemFont,
+		'Segoe UI',
+		sans-serif;
+}
+
+:global(html) {
+	scroll-behavior: smooth;
+}
+
+/* =========================
+   HEADER (SIEMPRE NEGRO)
+========================= */
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	height: 72px;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0 48px;
+	background: #050505;
+	border-bottom: 1px solid #1f1f1f;
+}
+
+.logo {
+	display: grid;
+	grid-template-columns: auto auto auto auto auto;
+	align-items: baseline;
+	column-gap: 2px;
+	color: #ffffff;
+	text-decoration: none;
+	font-family: 'Moderustic', Georgia, serif;
+	font-style: normal;
+	font-weight: 700;
+	font-size: 22px;
+	letter-spacing: -0.03em;
+	line-height: 1;
+}
+
+.logo-i {
+	color: #5bc4b8;
+	font-family: 'Moderustic', Georgia, serif;
+	/* 🔑 quitar itálica */
+	font-style: italic;
+
+	/* 🔑 más negrita */
+	font-weight: 800;
+
+	/* opcional: sombra elegante */
+	text-shadow: 0 0 9px rgb(45, 98, 92);
+}
+
+.dash {
+	color: #5bc4b8;
+
+	/* 🔑 más visibles */
+	opacity: 1;
+	font-weight: 700;
+	
+	text-shadow: 0 0 4px rgba(91, 196, 184, 0.6);
+}
+
+.logo small {
+	grid-column: 1 / -1;
+	margin-top: 6px;
+	color: #e8e4dc;
+	font-family: 'DM Mono', monospace;
+	font-size: 10px;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	opacity: 0.72;
+}
+
+nav {
+	display: flex;
+	gap: 28px;
+}
+
+nav a {
+	color: #c9c4ba;
+	text-decoration: none;
+	font-size: 14px;
+	font-weight: 500;
+}
+
+nav a:hover {
+	color: #5bc4b8;
+}
+
+/* =========================
+   LAYOUT
+========================= */
+
+main {
+	max-width: 1180px;
+	margin: 0 auto;
+	padding: 72px 32px 96px;
+}
+
+.hero {
+	display: grid;
+	grid-template-columns: 1fr 2fr;
+	gap: 48px;
+	align-items: center;
+	min-height: calc(100vh - 180px);
+}
+
+.hero-text {
+	max-width: 420px;
+}
+
+.section-label {
+	margin: 0 0 18px;
+	color: #7a4d2a;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+h1 {
+	margin: 0;
+	max-width: 780px;
+	font-size: clamp(28px, 7vw, 44px);
+	line-height: 0.95;
+	font-weight: 450;
+	letter-spacing: -0.075em;
+}
+
+.lead {
+	margin: 32px 0 0;
+	color: #55554f;
+	font-size: 18px;
+	line-height: 1.55;
+}
+
+/* =========================
+   FIGURE
+========================= */
+
+.hero-figure {
+	width: 100%;
+	background: #ffffff;
+	border: 1px solid #deded8;
+	border-radius: 18px;
+	box-shadow: 0 22px 70px rgba(20, 20, 20, 0.08);
+	overflow: hidden;
+}
+
+.figure-header {
+	height: 48px;
+	display: flex;
+	align-items: center;
+	padding: 0 20px;
+	border-bottom: 1px solid #e7e7e1;
+	background: #fbfbf8;
+	color: #44443f;
+	font-size: 13px;
+	font-weight: 650;
+}
+
+.grammar-figure {
+	display: block;
+	width: 100%;
+	height: auto;
+	padding: 24px;
+	max-height: 520px;
+	object-fit: contain;
+	box-sizing: border-box;
+}
+
+.caption {
+	margin: 0;
+	padding: 0 24px 24px;
+	color: #74746d;
+	font-size: 14px;
+	line-height: 1.5;
+	text-align: center;
+}
+
+/* =========================
+   EXAMPLES
+========================= */
+
+.examples {
+	padding-top: 64px;
+}
+
+.section-intro {
+	max-width: 720px;
+	margin-bottom: 32px;
+}
+
+h2 {
+	margin: 0;
+	font-size: clamp(34px, 5vw, 56px);
+	line-height: 1;
+	letter-spacing: -0.06em;
+}
+
+.section-intro p:not(.section-label) {
+	color: #55554f;
+	font-size: 18px;
+	line-height: 1.6;
+}
+
+.example-layout {
+	display: grid;
+	grid-template-columns: 340px 1fr;
+	gap: 24px;
+}
+
+.example-list {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.example-button {
+	width: 100%;
+	padding: 18px 20px;
+	background: transparent;
+	border: 1px solid #deded8;
+	border-radius: 14px;
+	text-align: left;
+	cursor: pointer;
+	transition: 0.2s ease;
+}
+
+.example-button span {
+	display: block;
+	color: #252522;
+	font-size: 15px;
+	font-weight: 650;
+}
+
+.example-button small {
+	display: block;
+	margin-top: 6px;
+	color: #777770;
+	font-size: 13px;
+}
+
+.example-button:hover,
+.example-button.active {
+	background: #ffffff;
+	border-color: #b9b9ae;
+	box-shadow: 0 14px 40px rgba(20, 20, 20, 0.06);
+}
+
+.example-preview {
+	position: relative;
+	min-height: 620px;
+}
+
+.example-panel {
+	display: none;
+	height: 100%;
+	padding: 28px;
+	background: #ffffff;
+	border: 1px solid #deded8;
+	border-radius: 18px;
+	box-shadow: 0 22px 70px rgba(20, 20, 20, 0.08);
+}
+
+.example-panel.active {
+	display: block;
+}
+
+.example-panel-header {
+	margin-bottom: 20px;
+}
+
+.example-panel h3 {
+	font-size: clamp(24px, 4vw, 38px);
+	line-height: 1.05;
+	letter-spacing: -0.04em;
+}
+
+.example-panel p:not(.panel-label) {
+	max-width: 720px;
+	font-size: 15px;
+	line-height: 1.5;
+	margin: 12px 0 0;
+}
+
+.example-vis {
+	width: 100%;
+	min-height: 440px;
+	overflow: auto;
+}
+
+.example-vis :global(.gosling-container) {
+	width: 100%;
+	min-height: 420px;
+}
+
+.panel-label {
+	margin: 0 0 14px;
+	color: #7a4d2a;
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+h3 {
+	margin: 0;
+	font-size: clamp(42px, 6vw, 72px);
+	line-height: 0.95;
+	letter-spacing: -0.07em;
+}
+
+.example-panel p:not(.panel-label) {
+	max-width: 620px;
+	color: #55554f;
+	font-size: 19px;
+	line-height: 1.6;
+	margin: 24px 0 32px;
+}
+
+.example-panel a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 12px 18px;
+	border-radius: 999px;
+	background: #161616;
+	color: white;
+	text-decoration: none;
+	font-size: 14px;
+	font-weight: 650;
+}
+
+.example-panel a:hover {
+	background: #33332f;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+	.site-header {
+		padding: 0 22px;
+	}
+
+	nav {
+		display: none;
+	}
+
+	main {
+		padding: 48px 20px 72px;
 	}
 
 	.hero {
-		text-align: center;
-		margin-bottom: 4rem;
-		padding: 2rem 0;
+		grid-template-columns: 1fr;
+		gap: 32px;
 	}
 
-	.hero h1 {
-		font-size: 3rem;
-		margin: 0 0 0.5rem 0;
-		background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-		-webkit-background-clip: text;
-		-webkit-text-fill-color: transparent;
-		background-clip: text;
+	.example-layout {
+		grid-template-columns: 1fr;
 	}
 
-	.tagline {
-		font-size: 1.3rem;
-		color: #666;
-		margin: 0 0 1rem 0;
-		font-weight: 500;
+	.example-panel {
+		padding: 28px;
 	}
-
-	.description {
-		font-size: 1rem;
-		color: #888;
-		max-width: 600px;
-		margin: 1rem auto 0;
-		line-height: 1.6;
-	}
-
-	.examples-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-		gap: 1.5rem;
-		margin: 3rem 0;
-	}
-
-	.demo-card {
-		display: block;
-		padding: 1.5rem;
-		border: 1px solid #e5e7eb;
-		border-radius: 8px;
-		text-decoration: none;
-		color: inherit;
-		background: white;
-		transition: all 0.3s ease;
-		cursor: pointer;
-	}
-
-	.demo-card:hover {
-		border-color: #667eea;
-		box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
-		transform: translateY(-2px);
-	}
-
-	.demo-card h2 {
-		margin: 0 0 0.5rem 0;
-		font-size: 1.3rem;
-		color: #1a1a1a;
-	}
-
-	.demo-card p {
-		color: #666;
-		margin: 0.5rem 0 1rem 0;
-		font-size: 0.95rem;
-		line-height: 1.5;
-	}
-
-	.tag {
-		display: inline-block;
-		background: #f0f0f0;
-		color: #555;
-		padding: 0.25rem 0.75rem;
-		border-radius: 12px;
-		font-size: 0.75rem;
-		font-weight: 600;
-		margin-right: 0.5rem;
-		margin-bottom: 0.5rem;
-	}
-
-	.info-section {
-		margin-top: 4rem;
-		padding: 2rem;
-		background: #f9f9f9;
-		border-radius: 8px;
-	}
-
-	.info-section h2 {
-		margin-top: 0;
-		color: #333;
-	}
-
-	.info-section p {
-		color: #666;
-		margin: 1rem 0;
-	}
-
-	.info-section ul {
-		color: #666;
-		line-height: 1.8;
-		margin: 1rem 0;
-	}
-
-	.info-section li {
-		margin: 0.5rem 0;
-	}
+}
 </style>
