@@ -1,8 +1,8 @@
 {
   "_comment": "Initial domain configuration: Set the start and end dates to control the visible range on load. Dates are converted to Unix timestamps. Format: YYYY-MM-DD",
   "_initialDomain": {
-    "start": "2016-03-24",
-    "end": "2016-04-21"
+    "start": "2016-04-21",
+    "end": "2016-04-29"
   },
   "arrangement": "horizontal",
   "views": [
